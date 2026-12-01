@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeyForge — Private Password, Passphrase &amp; PIN Generator</title>
+<meta name="description" content="Generate strong random passwords, passphrases, PINs and tokens privately in your browser. No account, no tracking, nothing leaves your device.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f1e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeyForge">
+<meta property="og:title" content="KeyForge — Private Password, Passphrase &amp; PIN Generator">
+<meta property="og:description" content="Generate strong random passwords, passphrases, PINs and tokens privately in your browser. No account, no tracking, nothing leaves your device.">
+<meta property="og:image" content="assets/img/og-image.png">
+<meta property="og:image:alt" content="KeyForge — private password generator">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M5 12.5a10 10 0 0 1 3.5-2.2M10.5 6.2A14 14 0 0 1 22 9M8.5 16a5 5 0 0 1 5.5-1M12 20h.01"/></symbol>
+<symbol id="i-user-x" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 8l5 5M22 8l-5 5"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></symbol>
+</defs></svg>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="KeyForge home"><img src="assets/img/logo.svg" alt="" width="32" height="32"><span>KEYFORGE<span class="dot">.</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="index.html#how">How it works</a>
+      <a class="hide-sm" href="index.html#faq">FAQ</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme"><svg class="icon sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+    </nav>
+  </div>
+</header>
+<noscript><p class="ns">JavaScript is required — KeyForge generates everything in your browser.</p></noscript>
+<main id="main">
+<section class="wrap hero">
+  <h1>Strong passwords,<br><span>generated privately.</span></h1>
+  <p class="lead">Random passwords, passphrases, PINs and tokens — created on your device with your browser's cryptographic random number generator. No account. No tracking. Nothing is sent anywhere.</p>
+  <ul class="chips" aria-label="Highlights">
+    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg> Generated locally</li>
+    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user-x"/></svg> No account</li>
+    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg> No tracking or ads</li>
+    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-offline"/></svg> Works offline</li>
+  </ul>
+</section>
+
+<section id="generator" class="card gen" aria-labelledby="gen-title">
+  <h2 id="gen-title" class="sr-only">Generator</h2>
+  <div class="tabs" role="tablist" aria-label="What do you want to generate?">
+    <button class="tab" role="tab" id="tab-password" data-mode="password" aria-controls="panel-password" aria-selected="true">Password</button>
+    <button class="tab" role="tab" id="tab-passphrase" data-mode="passphrase" aria-controls="panel-passphrase" aria-selected="false" tabindex="-1">Passphrase</button>
+    <button class="tab" role="tab" id="tab-pin" data-mode="pin" aria-controls="panel-pin" aria-selected="false" tabindex="-1">PIN</button>
+    <button class="tab" role="tab" id="tab-token" data-mode="token" aria-controls="panel-token" aria-selected="false" tabindex="-1">Token</button>
+  </div>
+  <div class="gen-body">
+    <div class="result">
+      <output id="result" class="result-text" tabindex="0" aria-label="Generated value">Generating…</output>
+      <div class="result-actions">
+        <button class="btn sq" id="toggleVisible" type="button" aria-label="Hide value" aria-pressed="false"><svg class="icon eye" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><svg class="icon eye-off" aria-hidden="true" focusable="false"><use href="#i-eye-off"/></svg></button>
+        <button class="btn sq" id="regen" type="button" aria-label="Generate a new value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg></button>
+        <button class="btn primary" id="copy" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span data-label id="copyLabel">Copy</span></button>
+      </div>
+    </div>
+
+    <div class="meter" id="meter" data-level="0">
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="meter-label" id="meterLabel">—</div>
+      <div class="meter-detail" id="meterDetail"></div>
+    </div>
+    <p class="tip" id="tip" hidden></p>
+
+    <div class="controls" role="tabpanel" id="panel-password" aria-labelledby="tab-password">
+      <div class="field">
+        <div class="field-head"><label for="pw-length">Length</label><input class="num" id="pw-length-num" type="number" inputmode="numeric" aria-label="Length, number"></div>
+        <input type="range" id="pw-length" aria-label="Length, slider">
+      </div>
+      <div class="field">
+        <span class="label" id="types-label">Include</span>
+        <div class="types" role="group" aria-labelledby="types-label">
+          <label class="type"><input type="checkbox" id="t-upper"><span><b>A–Z</b>Uppercase</span></label><label class="type"><input type="checkbox" id="t-lower"><span><b>a–z</b>Lowercase</span></label><label class="type"><input type="checkbox" id="t-digits"><span><b>0–9</b>Numbers</span></label><label class="type"><input type="checkbox" id="t-symbols"><span><b>!@#</b>Symbols</span></label>
+        </div>
+      </div>
+      <div class="switches">
+        <label class="switch"><span>Avoid look-alike characters<small>Skips I, l, 1, O and 0</small></span><input type="checkbox" id="pw-ambig"></label>
+      </div>
+      <div class="field">
+        <label for="pw-exclude">Exclude specific characters <span class="note">(optional)</span></label>
+        <input class="text-in" id="pw-exclude" type="text" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. &quot; ' \ ` for sites that reject them">
+      </div>
+    </div>
+
+    <div class="controls" role="tabpanel" id="panel-passphrase" aria-labelledby="tab-passphrase" hidden>
+      <div class="field">
+        <div class="field-head"><label for="pp-words">Number of words</label><input class="num" id="pp-words-num" type="number" inputmode="numeric" aria-label="Number of words, number"></div>
+        <input type="range" id="pp-words" aria-label="Number of words, slider">
+      </div>
+      <div class="field">
+        <label for="pp-sep">Separator</label>
+        <select id="pp-sep"><option value="-">Hyphen ( - )</option><option value=".">Period ( . )</option><option value="_">Underscore ( _ )</option><option value=" ">Space</option><option value="">None</option></select>
+      </div>
+      <div class="switches">
+        <label class="switch"><span>Capitalize words<small>Helps with sites that demand an uppercase letter</small></span><input type="checkbox" id="pp-cap"></label>
+        <label class="switch"><span>Add a 3-digit number<small>Helps with sites that demand a digit</small></span><input type="checkbox" id="pp-num"></label>
+      </div>
+      <p class="note">Words come from a 1,024-word list, so each word adds exactly 10 bits. <a href="security.html#wordlist">Details</a></p>
+    </div>
+
+    <div class="controls" role="tabpanel" id="panel-pin" aria-labelledby="tab-pin" hidden>
+      <div class="field">
+        <div class="field-head"><label for="pin-length">Digits</label><input class="num" id="pin-length-num" type="number" inputmode="numeric" aria-label="Digits, number"></div>
+        <input type="range" id="pin-length" aria-label="Digits, slider">
+      </div>
+      <p class="note">PINs have very few possibilities. Use them only where the device or service blocks repeated guessing (phone, bank card, door lock).</p>
+    </div>
+
+    <div class="controls" role="tabpanel" id="panel-token" aria-labelledby="tab-token" hidden>
+      <div class="grid2">
+        <div class="field"><label for="tk-format">Format</label><select id="tk-format"><option value="hex">Hexadecimal</option><option value="base64url">Base64url (shorter)</option></select></div>
+        <div class="field"><label for="tk-bytes">Size</label><select id="tk-bytes"><option value="16">128-bit (16 bytes)</option><option value="24">192-bit (24 bytes)</option><option value="32">256-bit (32 bytes)</option><option value="48">384-bit (48 bytes)</option><option value="64">512-bit (64 bytes)</option></select></div>
+      </div>
+      <p class="note">Raw random bytes for API keys, session secrets and similar. Not meant to be typed or remembered.</p>
+    </div>
+
+    <button class="btn primary big" id="generate" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dice"/></svg> Generate new</button>
+  </div>
+
+  <div class="history" id="history" hidden>
+    <div class="field-head"><h3 class="flush">Recent this session</h3><button class="btn ghost" id="historyClear" type="button">Clear</button></div>
+    <ul id="historyList"></ul>
+  </div>
+
+  <div class="gen-foot">
+    <span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Generated in your browser — never uploaded.</span>
+    <span class="opts">
+      <label class="opt"><input type="checkbox" id="opt-history"> Keep session history</label>
+      <label class="opt"><input type="checkbox" id="opt-clipclear"> Clear clipboard after 30 s</label>
+    </span>
+  </div>
+  <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+</section>
+<p class="caption narrow centered">* Time-to-crack is an estimate: it assumes an attacker who can test 1 trillion guesses per second against a fast hash and succeeds after trying half of all possibilities. <a href="security.html#entropy">How it's calculated</a></p>
+
+<section id="how" class="block wrap">
+  <div class="sec-head"><h2>How KeyForge keeps your secrets yours</h2><p>A password generator is only as trustworthy as its design. Here is what this one does — and you can verify each point yourself.</p></div>
+  <div class="cols3">
+    <article class="card feature"><div class="ic"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dice"/></svg></div><h3>Cryptographic randomness</h3><p>Values come from <code>crypto.getRandomValues()</code>, your operating system's secure random generator. Rejection sampling removes modulo bias, so every character is equally likely.</p></article>
+    <article class="card feature"><div class="ic"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></div><h3>Nothing leaves your device</h3><p>The page's Content Security Policy forbids network requests. No analytics, no fonts or scripts from other sites, no accounts. Open DevTools → Network and watch: it stays empty.</p></article>
+    <article class="card feature"><div class="ic"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg></div><h3>Honest strength numbers</h3><p>Strength is the exact entropy of how the value was generated, with a stated time-to-crack assumption — not a vague colour bar. Estimates are not guarantees.</p></article>
+  </div>
+</section>
+
+<section id="strength" class="block wrap">
+  <div class="sec-head"><h2>What length actually buys you</h2><p>Each added character or word multiplies an attacker's work. Calculated live with the same estimator the generator uses.</p></div>
+  <div class="table-wrap"><table id="crackTable"><thead><tr><th scope="col">Type</th><th scope="col">Entropy</th><th scope="col">Est. time to crack*</th><th scope="col">Rating</th></tr></thead><tbody></tbody></table></div>
+  <p class="caption">Random passwords assume all four character types (≈6.4 bits per character). Passphrases assume 10 bits per word and no number.</p>
+</section>
+
+<section id="advice" class="block wrap">
+  <div class="sec-head"><h2>Four habits that matter more than any generator</h2></div>
+  <div class="tips">
+    <div class="card"><h3><span>01</span> Make it long</h3><p>Length is the cheapest strength. Current NIST guidance (SP 800-63B) drops forced "one symbol, one capital" rules in favour of longer secrets and screening against known-bad passwords.</p></div>
+    <div class="card"><h3><span>02</span> Make it random</h3><p>People are predictable — names, dates, keyboard patterns, "Password1!". Let a generator choose, and use a passphrase when you have to type or remember it.</p></div>
+    <div class="card"><h3><span>03</span> Never reuse</h3><p>When one site leaks, attackers try the same email and password everywhere else. One unique secret per account contains the damage.</p></div>
+    <div class="card"><h3><span>04</span> Store it properly</h3><p>Keep generated passwords in a reputable password manager and turn on two-step verification or passkeys for important accounts.</p></div>
+  </div>
+</section>
+
+<section id="faq" class="block narrow">
+  <div class="sec-head"><h2>Frequently asked questions</h2></div>
+  <details><summary>Is it safe to generate passwords on a website?</summary><div><p>It is safe when the site generates them locally and cannot send them anywhere — which is how KeyForge is built — but any website could change its code. Open DevTools to confirm there is no network activity, or download the source and run it yourself; there is no build step. For your most critical accounts, use the generator in your password manager.</p></div></details>
+  <details><summary>Do you store or see my passwords?</summary><div><p>No. Generated values exist only in your browser's memory while the tab is open. Only your preferences (length, options, theme) are saved in your browser's local storage. The optional session history is in memory, masked by default, and gone when you close the tab. See the <a href="privacy.html">privacy page</a>.</p></div></details>
+  <details><summary>Password or passphrase — which should I use?</summary><div><p>Use a random password for anything a password manager fills in for you (16+ characters). Use a passphrase of 7 or more words for secrets you must type or remember, such as your password manager's master password or a device login.</p></div></details>
+  <details><summary>Why don't you guarantee symbols and numbers by default in passphrases?</summary><div><p>Extra characters add very little strength to a long random passphrase, but some sites insist on them. Turn on "Capitalize words" and "Add a 3-digit number" to satisfy those rules.</p></div></details>
+  <details><summary>Why does the time-to-crack differ from other sites?</summary><div><p>Estimators make different assumptions. KeyForge states its own: one trillion guesses per second against a fast hash, average case. Real attackers may be faster or slower, and well-designed services slow attackers further with salted, deliberately slow hashing.</p></div></details>
+  <details><summary>Does the clipboard keep my password?</summary><div><p>Yes — your operating system or clipboard manager may keep it. You can enable "Clear clipboard after 30 s" (best effort; browsers only allow it while the tab is focused) and paste into your password manager promptly.</p></div></details>
+  <details><summary>Can I use it offline?</summary><div><p>Yes. After one visit, a service worker caches the app so it works without a connection. You can also install it from your browser's menu.</p></div></details>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand foot-brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>KEYFORGE<span class="dot">.</span></span></a>
+      <p>A private password, passphrase, PIN and token generator. Everything runs in your browser.</p>
+      <p id="offline"></p>
+    </div>
+    <div><h2>Product</h2><ul><li><a href="index.html#generator">Generator</a></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+    <div><h2>Trust</h2><ul><li><a href="security.html">Security &amp; threat model</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="mailto:ahmad.saad.8420@gmail.com">Contact &amp; security reports</a></li></ul></div>
+    <div class="fine"><span>© <span id="year">2026</span> Saad Sheikh. Released under the MIT License.</span><span>Not independently audited — see <a href="security.html#limits">limitations</a>.</span></div>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

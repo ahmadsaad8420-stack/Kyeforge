@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security &amp; Threat Model — KeyForge</title>
+<meta name="description" content="How KeyForge generates passwords, what it protects against, what it cannot, and how to verify it yourself.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f1e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeyForge">
+<meta property="og:title" content="Security &amp; Threat Model — KeyForge">
+<meta property="og:description" content="How KeyForge generates passwords, what it protects against, what it cannot, and how to verify it yourself.">
+<meta property="og:image" content="assets/img/og-image.png">
+<meta property="og:image:alt" content="KeyForge — private password generator">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M5 12.5a10 10 0 0 1 3.5-2.2M10.5 6.2A14 14 0 0 1 22 9M8.5 16a5 5 0 0 1 5.5-1M12 20h.01"/></symbol>
+<symbol id="i-user-x" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 8l5 5M22 8l-5 5"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></symbol>
+</defs></svg>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="KeyForge home"><img src="assets/img/logo.svg" alt="" width="32" height="32"><span>KEYFORGE<span class="dot">.</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="index.html#how">How it works</a>
+      <a class="hide-sm" href="index.html#faq">FAQ</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme"><svg class="icon sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+    </nav>
+  </div>
+</header>
+<noscript><p class="ns">JavaScript is required — KeyForge generates everything in your browser.</p></noscript>
+<main id="main" class="narrow doc">
+  <h1>Security &amp; threat model</h1>
+  <p class="meta">Last updated 1 December 2026 · KeyForge 2.0</p>
+  <p>KeyForge is a small, readable, static web app. This page explains exactly what it does so you can decide how much to trust it — and check for yourself.</p>
+
+  <h2 id="design">What it does</h2>
+  <ul>
+    <li><strong>Randomness:</strong> every random choice uses <code>crypto.getRandomValues()</code> (Web Crypto). Selecting from a set of <em>n</em> items uses rejection sampling over 32-bit values, so there is no modulo bias.</li>
+    <li><strong>Constraints without bias:</strong> when you require every selected character type, KeyForge generates a candidate and discards it if a type is missing, rather than forcing a character into a fixed position. The result is uniform over all valid strings.</li>
+    <li><strong>No network:</strong> a Content Security Policy sets <code>connect-src 'none'</code> and allows scripts and styles only from this origin. There are no third-party requests of any kind.</li>
+    <li><strong>No secret storage:</strong> generated values live in JavaScript memory only. Local storage holds preferences (mode, lengths, toggles, theme), never values. Optional history is in memory and masked.</li>
+    <li><strong>Verifiable:</strong> plain HTML, CSS and JavaScript modules with no bundler or minification. The core logic has automated tests (see below).</li>
+  </ul>
+
+  <h2 id="entropy">How strength is calculated</h2>
+  <ul>
+    <li><strong>Random password:</strong> entropy = log₂ of the number of valid strings, computed exactly by inclusion–exclusion over the required character types.</li>
+    <li><strong>Passphrase:</strong> words × log₂(1024) = 10 bits per word, plus log₂(1000) ≈ 10 bits if a 3-digit number is added.</li>
+    <li><strong>PIN:</strong> digits × log₂(10) ≈ 3.32 bits per digit. PINs are labelled "PIN only".</li>
+    <li><strong>Token:</strong> 8 bits per random byte.</li>
+    <li><strong>Time to crack:</strong> 2<sup>bits − 1</sup> ÷ 10<sup>12</sup> guesses per second. That models an offline attacker against a fast hash. Services that use slow, salted hashes make real attacks far slower; leaked unsalted fast hashes make them as fast as this or faster.</li>
+    <li><strong>Ratings:</strong> Weak below 50 bits, Fair 50–69, Strong 70–99, Excellent 100 and above.</li>
+  </ul>
+  <div class="callout"><p>These numbers describe <em>how the value was generated</em>. They do not tell you whether a password you invented yourself is strong, and KeyForge never evaluates passwords you type.</p></div>
+
+  <h2 id="wordlist">The passphrase word list</h2>
+  <p>The list has exactly 1,024 unique, lowercase English words of 3–9 letters, chosen to be common and easy to type. That is 10 bits per word. For comparison, the EFF long list has 7,776 words (≈12.9 bits per word), so EFF's recommended six words give ≈77 bits; with KeyForge's list you need about eight words for the same strength. The generator tells you the true entropy for whatever you pick, and defaults to seven words plus a number (≈80 bits).</p>
+
+  <h2 id="threats">What it protects against — and what it can't</h2>
+  <p><strong>Protects against:</strong> server-side leaks of generated values (there is no server component), network eavesdroppers, analytics and ad-tech collecting what you generate, and weak human-chosen patterns.</p>
+  <p><strong>Does not protect against:</strong></p>
+  <ul>
+    <li>Malware, keyloggers or a compromised device or browser.</li>
+    <li>Malicious browser extensions that can read page content.</li>
+    <li>Clipboard history tools or other apps reading the clipboard after you copy.</li>
+    <li>Shoulder-surfing or screen recording — use the hide button when others can see your screen.</li>
+    <li>A compromised host or domain serving modified code. Mitigations: verify the source, self-host a copy, or use the generator built into your password manager.</li>
+  </ul>
+
+  <h2 id="verify">Verify it yourself</h2>
+  <ol>
+    <li>Open your browser's developer tools → <em>Network</em>, reload, and generate several values. After the page loads there should be no further requests.</li>
+    <li>Use <em>View source</em> on any page, or open the files in <code>assets/js/</code> — <code>generator.js</code> is the entire core.</li>
+    <li>Download the project and run <code>npm test</code>. The tests check uniformity, constraint handling, entropy arithmetic (against brute-force enumeration) and encodings.</li>
+  </ol>
+
+  <h2 id="limits">Limitations</h2>
+  <ul>
+    <li>KeyForge has <strong>not</strong> been independently audited or certified. Do not treat it as a certified security product.</li>
+    <li>Static hosts such as GitHub Pages cannot set HTTP security headers. The CSP is delivered in a <code>&lt;meta&gt;</code> tag, which cannot enforce <code>frame-ancestors</code> (anti-clickjacking). A small script hides the page if it is framed, and the repository includes a <code>_headers</code> file for hosts that support real headers.</li>
+    <li>The service worker caches the app for offline use and refreshes it whenever you are online.</li>
+  </ul>
+
+  <h2 id="report">Reporting a vulnerability</h2>
+  <p>Email <a href="mailto:ahmad.saad.8420@gmail.com">ahmad.saad.8420@gmail.com</a> with the details and steps to reproduce. Please allow reasonable time to respond before disclosing publicly.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://pages.nist.gov/800-63-4/sp800-63b/passwords" rel="noopener noreferrer">NIST SP 800-63B-4 — Passwords</a></li>
+    <li><a href="https://www.eff.org/dice" rel="noopener noreferrer">EFF — Dice-generated passphrases</a></li>
+    <li><a href="https://bitwarden.com/help/generator" rel="noopener noreferrer">Bitwarden — generator options (reference for feature design)</a></li>
+  </ul>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand foot-brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>KEYFORGE<span class="dot">.</span></span></a>
+      <p>A private password, passphrase, PIN and token generator. Everything runs in your browser.</p>
+      <p id="offline"></p>
+    </div>
+    <div><h2>Product</h2><ul><li><a href="index.html#generator">Generator</a></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+    <div><h2>Trust</h2><ul><li><a href="security.html">Security &amp; threat model</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="mailto:ahmad.saad.8420@gmail.com">Contact &amp; security reports</a></li></ul></div>
+    <div class="fine"><span>© <span id="year">2026</span> Saad Sheikh. Released under the MIT License.</span><span>Not independently audited — see <a href="security.html#limits">limitations</a>.</span></div>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="assets/js/common.js"></script>
+</body>
+</html>
